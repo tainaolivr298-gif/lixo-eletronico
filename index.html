@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Lixo | Lixo Eletrônico e Descarte Correto</title>
+    
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { height: 35px; }
+        .logo h1 { font-size: 20px; color: #2c3e50; }
+        .logo h1 span { color: #27ae60; }
+        
+        nav ul { display: flex; gap: 25px; list-style: none; }
+        nav a { text-decoration: none; color: #2c3e50; font-weight: bold; transition: color 0.3s; }
+        nav a:hover { color: #27ae60; }
+
+        /* 1. HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 50vh;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            color: white;
+            padding: 0 20px;
+        }
+
+        .btn-principal { 
+            background: #27ae60; 
+            color: #fff; 
+            padding: 12px 25px; 
+            border-radius: 5px; 
+            margin-top: 20px; 
+            display: inline-block; 
+            text-decoration: none; 
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-principal:hover { background: #219150; }
+
+        /* 2. SEÇÃO LIXO ELETRÔNICO (CATEGORIAS) */
+        .secao-info {
+            background-color: #064d26;
+            color: #ffffff;
+            padding: 80px 8%;
+        }
+
+        .container-duplo { display: flex; gap: 60px; flex-wrap: wrap; }
+        .coluna-texto, .coluna-pergunta { flex: 1; min-width: 300px; }
+
+        .coluna-texto h2 { margin-bottom: 20px; font-size: 2rem; }
+        .chamada { margin-bottom: 40px; line-height: 1.6; font-size: 1.1rem; opacity: 0.9; }
+        .titulo-categorias { margin-bottom: 25px; font-size: 1.2rem; letter-spacing: 1px; }
+
+        .grade-categorias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .item-categoria {
+            background-color: #086b35;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+        }
+
+        .item-categoria:hover {
+            background-color: #27ae60;
+            transform: scale(1.05);
+        }
+
+        /* 3. SEÇÃO SOBRE (IMPACTO) */
+        .sobre { padding: 70px 8%; text-align: center; background: #fff; }
+        .sobre h2 { color: #2c3e50; margin-bottom: 40px; font-size: 2rem; }
+        .cards-impacto { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        
+        .card { 
+            flex: 1; 
+            min-width: 250px;
+            padding: 30px; 
+            border-top: 5px solid #27ae60; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+            border-radius: 8px;
+            background: #fff;
+        }
+        .card h3 { color: #27ae60; margin-bottom: 15px; }
+        .card p { color: #555; line-height: 1.6; }
+
+        /* 4. PASSO A PASSO */
+        .passo-a-passo {
+            padding: 70px 8%;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .passo-a-passo h2 { margin-bottom: 50px; color: #2c3e50; font-size: 2rem; }
+
+        .container-passos {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .item-passo {
+            flex: 1;
+            min-width: 220px;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .item-passo:hover { transform: translateY(-10px); }
+
+        .numero-passo {
+            background: #27ae60;
+            color: white;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* 5. SEÇÃO DE VÍDEO */
+        .secao-video {
+            padding: 80px 8%;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .secao-video h2 { margin-bottom: 40px; color: #2c3e50; font-size: 2rem; }
+
+        .video-container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* MODAL E FOOTER */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-conteudo {
+            background-color: #fff;
+            color: #333;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: animaModal 0.4s;
+        }
+
+        @keyframes animaModal {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .botao-fechar {
+            position: absolute;
+            right: 20px; top: 10px;
+            font-size: 35px;
+            cursor: pointer;
+            color: #bbb;
+        }
+        .botao-fechar:hover { color: #e74c3c; }
+
+        footer { 
+            background: #2c3e50; 
+            color: white; 
+            text-align: center; 
+            padding: 30px 20px; 
+            width: 100%; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo"> 
+            <h1>E-Lixo | Lixo <span>Eletrônico</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#detalhes">Categorias</a></li>
+                <li><a href="#sobre">Impacto</a></li>
+            </ul>
+        </nav>
+    </header> 
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Meio ambiente + vida</h2>
+            <p>Entenda sobre e encontre o ponto de coleta mais próximo de você.</p>
+            <a href="https://www.google.com/maps/search/lixo+eletrônico" target="_blank" class="btn-principal">Encontrar Ponto de Coleta</a>
+        </div>
+    </section>
+
+    <section id="detalhes" class="secao-info">
+        <div class="container-duplo">
+            <div class="coluna-texto">
+                <h2>Lixo eletrônico:</h2>
+                <p class="chamada">Você sabia que o lixo eletrônico leva de 100 a 500 anos para se decompor? Por isso o descarte correto é vital para proteger o nosso futuro.</p>
+                <h3 class="titulo-categorias">TIPOS DE LIXO ELETRÔNICO:</h3>
+                
+                <div class="grade-categorias">
+                    <div class="item-categoria" onclick="abrirModal('Equipamentos de Informática', 'Notebooks, monitores, teclados, mouses, impressoras, cabos, carregadores, HDs, pendrives e roteadores.')">EQUIPAMENTOS DE INFORMÁTICA</div>
+                    <div class="item-categoria" onclick="abrirModal('Dispositivos Móveis', 'Celulares, tablets, smartphones, smartwatches, fones de ouvido e carregadores.')">DISPOSITIVOS MÓVEIS</div>
+                    <div class="item-categoria" onclick="abrirModal('Eletrodomésticos', 'Geladeiras, micro-ondas, televisões, máquinas de lavar, ventiladores e liquidificadores.')">ELETRODOMÉSTICOS</div>
+                    <div class="item-categoria" onclick="abrirModal('Acessórios', 'Cabos, carregadores, baterias, pilhas, fones de ouvido, adaptadores e controles remotos.')">ACESSÓRIOS</div>
+                    <div class="item-categoria" onclick="abrirModal('Pilhas e Baterias', 'Contêm substâncias tóxicas. Nunca jogue no lixo comum! Devem ser entregues em pontos de coleta específicos.')">PILHAS E BATERIAS</div>
+                    <div class="item-categoria" onclick="abrirModal('Lâmpadas Eletrônicas', 'Lâmpadas fluorescentes e LED contêm componentes que exigem tratamento especial.')">LÂMPADAS</div>
+                </div>
+            </div>
+            <div class="coluna-pergunta">
+                <h2>O que é considerado e-lixo?</h2>
+                <br>
+                <p style="line-height: 1.6; opacity: 0.9;">É todo aparelho que funciona através de energia elétrica (tomada ou pilhas) que não funciona mais ou está sem uso, como TVs, celulares, carregadores e brinquedos eletrônicos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <h2>O Impacto do Lixo Eletrônico</h2>
+        <div class="cards-impacto">
+            <div class="card">
+                <h3>Poluição</h3>
+                <p>Quando descartado de forma incorreta, pode contaminar o solo, a água e o ar com substâncias tóxicas.</p>
+            </div>
+            <div class="card">
+                <h3>Desperdício</h3>
+                <p>O descarte incorreto provoca a perda de materiais valiosos como cobre, ouro e prata que poderiam ser reutilizados.</p>
+            </div>
+            <div class="card">
+                <h3>Solução</h3>
+                <p>A reciclagem profissional ajuda a reduzir a extração de novos recursos e protege a saúde pública.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="passo-a-passo">
+        <h2>Como descartar corretamente?</h2>
+        <div class="container-passos">
+            <div class="item-passo">
+                <div class="numero-passo">1</div>
+                <h3>Separação</h3>
+                <p>Separe os eletrônicos do lixo orgânico e reciclável comum.</p>
+            </div>
+            <div class="item-passo">
+                <div class="numero-passo">2</div>
+                <h3>Privacidade</h3>
+                <p>Em celulares e PCs, apague seus dados e remova cartões de memória.</p>
+            </div>
+            <div class="item-passo">
+                <div class="numero-passo">3</div>
+                <h3>Integridade</h3>
+                <p>Mantenha os itens inteiros. Não quebre telas para evitar vazamentos químicos.</p>
+            </div>
+            <div class="item-passo">
+                <div class="numero-passo">4</div>
+                <h3>Entrega</h3>
+                <p>Leve até um ponto de coleta especializado em lixo eletrônico.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao-video">
+        <h2>
+            <a href="https://www.youtube.com/watch?v=ULqLyZglrj0" target="_blank" title="Assistir no YouTube" style="text-decoration: none; color: inherit; transition: color 0.3s;" onmouseover="this.style.color='#27ae60'" onmouseout="this.style.color='#2c3e50'">
+                Vídeo Informativo: O Impacto no Brasil 🔗
+            </a>
+        </h2>
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/ULqLyZglrj0" 
+                title="Lixo eletrônico | Lixo Eletrônico no Brasil, Impactos e Soluções" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+    <div id="modalLixo" class="modal">
+        <div class="modal-conteudo">
+            <span class="botao-fechar" onclick="fecharModal()">×</span>
+            <h2 id="modal-titulo" style="color: #27ae60;"></h2>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+            <p id="modal-descricao" style="line-height: 1.6; font-size: 1.1rem; color: #444;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 e-lixo - Projeto Integrador Faculdade Anhanguera</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Desenvolvido por Tainá de Oliveira</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById("modalLixo");
+        const titulo = document.getElementById("modal-titulo");
+        const desc = document.getElementById("modal-descricao");
+
+        function abrirModal(nome, info) {
+            titulo.innerText = nome;
+            desc.innerText = info;
+            modal.style.display = "block";
+        }
+
+        function fecharModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                fecharModal();
+            }
+        }
+    </script>
+</body>
+</html>
